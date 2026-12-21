@@ -61,8 +61,6 @@ def header(t, total, mobile):
     </g>
     {text(93 if mobile else 138, 68, cfg.TITLE, 27 if mobile else 34, "start", bold=True, spacing=3)}
     {text(93 if mobile else 139, 94, cfg.SUBTITLE, 15, "start", spacing=1 if mobile else 3, color=accent)}
-    {'' if mobile else text(692, 65, cfg.PROJECT.upper(), 21, bold=True, spacing=4)}
-    {'' if mobile else text(692, 91, cfg.LOCATION, 15, spacing=3)}
     {text(495 if mobile else 1100, 64, f'{total:,}', 35 if mobile else 42, bold=True, mono=True, color=t['text']['number'])}
     {text(495 if mobile else 1100, 96, 'CONTRIBUTIONS / LAST YEAR', 14 if mobile else 16, width=202 if mobile else 300)}
     <g transform="translate({x} {y}) rotate(-5)" fill="{t['accent']['seal']}">
@@ -72,6 +70,33 @@ def header(t, total, mobile):
       </g>{text(0, 6, cfg.SEAL, 17, bold=True, width=38)}
     </g>
     <path stroke="{ink}" d="M40 115h{w}m0 4H40"/>"""
+
+
+def map_label(t, mobile, animated):
+    if animated or not cfg.ANIMATED:
+        if mobile:
+            return text(320, 473, cfg.PROJECT.upper()+"   ·   "+cfg.LOCATION, 17, spacing=2)
+        return (text(692, 65, cfg.PROJECT.upper(), 21, bold=True, spacing=4)
+                + text(692, 91, cfg.LOCATION, 15, spacing=3))
+
+    if mobile:
+        brand = (text(177, 465, cfg.PROJECT.upper(), 18, bold=True, spacing=2)
+                 + text(177, 484, cfg.LOCATION, 14, spacing=2))
+        x, y = 468, 469
+    else:
+        brand = text(692, 54, cfg.PROJECT.upper(), 21, bold=True, spacing=4)
+        x, y = 692, 85
+    brass = t["border"]["primary"]
+    face, ink = t["text"]["accent"], t["text"]["inverse"]
+    return brand + f"""<g id="play" transform="translate({x} {y})">
+      <path fill="none" stroke="{brass}" stroke-width="1.5" d="M-144 0h26m236 0h26"/>
+      <path fill="{brass}" d="M-149 0l5-5 5 5-5 5ZM139 0l5-5 5 5-5 5Z"/>
+      <rect x="-119" y="-20" width="238" height="40" rx="4" fill="{face}" stroke="{brass}"/>
+      <rect x="-115" y="-16" width="230" height="32" rx="2" fill="none" stroke="{ink}" opacity=".75"/>
+      <circle cx="-91" r="11" fill="none" stroke="{ink}" stroke-width="1.4"/>
+      <path fill="{ink}" d="M-94-6l9 6-9 6Z"/>
+      {text(15, 6, 'PLAY ANIMATION', 17, bold=True, spacing=1, color=ink)}
+    </g>"""
 
 
 ICONS = (

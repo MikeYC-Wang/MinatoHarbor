@@ -17,7 +17,7 @@ from github_client import fetch_github_data
 from harbor import city
 from instruments import instruments
 from motion import styles
-from printwork import footer, frame, header, text
+from printwork import footer, frame, header, map_label, text
 
 
 def render(stats: Report, stamp: str, theme: str, mobile: bool, *, animated: bool = False) -> str:
@@ -26,7 +26,6 @@ def render(stats: Report, stamp: str, theme: str, mobile: bool, *, animated: boo
     w, h = (640, 1370) if mobile else (1400, 760)
     chart = "translate(43 497) scale(1.32)" if mobile else "translate(940 137)"
     harbor = "translate(30 134) scale(.644)" if mobile else "translate(28 134)"
-    caption = text(320, 473, cfg.PROJECT.upper()+"   ·   "+cfg.LOCATION, 17, spacing=2) if mobile else ""
     byline = text(320, 1341, cfg.AUTHOR.upper(), 16, spacing=3) if mobile else ""
     separator = "" if mobile else f'<path stroke="{t["border"]["divider"]}" d="M934 135v480"/>'
     return f"""<svg width="100%" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMid meet"
@@ -38,11 +37,36 @@ def render(stats: Report, stamp: str, theme: str, mobile: bool, *, animated: boo
       {frame(t, night, w, h)}
       {header(t, stats.total, mobile)}
       <g transform="{harbor}">{city(t, night, stats.days)}</g>
-      {caption}{separator}
+      {map_label(t, mobile, animated)}{separator}
       <g transform="{chart}">{instruments(t, night, stats)}</g>
       <g transform="translate(40 {1132 if mobile else 628})">{footer(t, stats, mobile, stamp)}</g>
       {byline}
     </svg>"""
+
+
+def adaptive_animation(outputs: dict[str, bytes]) -> bytes:
+    """Serve one link for all devices without scripts or external resources."""
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">',
+             f'<title>{escape(cfg.PROJECT)}</title>',
+             """<style>
+             .dark,.mobile{display:none}
+             @media(prefers-color-scheme:dark){.light{display:none}.dark{display:inline}}
+             @media(max-width:640px){.desktop{display:none}.mobile{display:inline}}
+             </style>"""]
+    for theme in ("light", "dark"):
+        parts.append(f'<g class="{theme}">')
+        for layout in ("desktop", "mobile"):
+            suffix = "-mobile" if layout == "mobile" else ""
+            scene = outputs[f"profile-hud-{theme}{suffix}-animated.svg"].decode()
+            # Nested SVGs share one document-wide ID space, including paint servers.
+            prefix = f"{theme}-{layout}-"
+            scene = re.sub(r'(id="|href="#|url\(#)', rf'\g<1>{prefix}', scene)
+            scene = scene.replace('aria-labelledby="title desc"', f'aria-labelledby="{prefix}title {prefix}desc"')
+            scene = scene.replace('@media (prefers-reduced-motion:no-preference)',
+                                  f'@media (prefers-color-scheme:{theme}) and (prefers-reduced-motion:no-preference)')
+            parts.append(f'<g class="{layout}">{scene}</g>')
+        parts.append('</g>')
+    return ("\n".join(parts) + "</svg>").encode()
 
 
 def validate(svg: bytes):
@@ -70,6 +94,8 @@ def generate(stats: Report, now: datetime, directory=Path(".")):
                 validate(svg)
                 outputs[base + ("-animated.svg" if animated else ".svg")] = svg
     outputs["profile-hud.svg"] = outputs["profile-hud-dark.svg"]
+    outputs["profile-hud-auto-animated.svg"] = adaptive_animation(outputs)
+    validate(outputs["profile-hud-auto-animated.svg"])
     with TemporaryDirectory(dir=directory) as temp:
         for name, data in outputs.items():
             (Path(temp)/name).write_bytes(data)

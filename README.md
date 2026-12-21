@@ -8,46 +8,50 @@
 
 ## 日夜預覽
 
-為了讓捲動更順暢，README 預設顯示靜態海圖。完整動畫請另行開啟：
-
-| 主題 | 桌面動畫 | 手機動畫 |
-| --- | --- | --- |
-| 朝の港 | [觀看日間版](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-animated.svg) | [日間直式](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-mobile-animated.svg) |
-| 夜の港 | [觀看夜間版](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-animated.svg) | [夜間直式](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-mobile-animated.svg) |
+為了讓捲動更順暢，README 只載入靜態海圖。點擊整張圖或 **PLAY ANIMATION** 銘牌，另開的動畫會依瀏覽器日夜偏好和視窗寬度選擇版本。也可以用圖下方的連結指定主題。
 
 ### Morning Harbor · 朝の港
 
-<picture>
+<a href="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-auto-animated.svg"><picture>
   <source media="(max-width: 640px)" srcset="./profile-hud-light-mobile.svg">
-  <img width="100%" src="./profile-hud-light.svg" alt="清晨的基隆港、和紙海圖與活動統計">
-</picture>
+  <img width="100%" src="./profile-hud-light.svg" alt="清晨的基隆港，點擊播放自適應動畫">
+</picture></a>
+
+▶ [日間動畫](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-animated.svg) · [夜間動畫](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-animated.svg)
 
 ### Harbor Lights · 夜の港
 
-<picture>
+<a href="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-auto-animated.svg"><picture>
   <source media="(max-width: 640px)" srcset="./profile-hud-dark-mobile.svg">
-  <img width="100%" src="./profile-hud-dark.svg" alt="夜間的基隆港、燈塔、山城燈火與活動統計">
-</picture>
+  <img width="100%" src="./profile-hud-dark.svg" alt="夜間的基隆港，點擊播放自適應動畫">
+</picture></a>
+
+▶ [日間動畫](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-animated.svg) · [夜間動畫](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-animated.svg) · 手機直式：[日間](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-mobile-animated.svg) / [夜間](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-mobile-animated.svg)
 
 日間有海鷗和晨光，夜間有燈塔光束、窗燈和倒影。碼頭上藏著一隻戴紅圍巾的柴犬。兩個主題與手機版使用同一組資料和地塊座標。舊版 [profile-hud.svg](profile-hud.svg) 與桌面夜間版相同。
 
 ## GitHub Profile 引用
 
-檔案位於 `main` 根目錄。將以下片段貼到個人 Profile README；若是 Fork，請換掉擁有者和儲存庫名稱。`picture` 依頁面媒體條件選圖，未支援時使用日間桌面版。
+檔案位於 `main` 根目錄。請用以下完整片段替換個人 Profile README 的港口圖片；若是 Fork，請換掉擁有者和儲存庫名稱。GitHub 會把 SVG 當成圖片，必須保留外層 `<a>` 才能點圖播放。`picture` 依頁面媒體條件選圖，未支援時使用日間桌面版。
 
 ```html
-<picture>
+<a href="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-auto-animated.svg"><picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-mobile.svg">
   <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark.svg">
-  <img width="100%" src="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light.svg" alt="Minato Harbor — Mike Wang's GitHub Activity">
-</picture>
+  <img width="100%" src="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light.svg" alt="Minato Harbor — Play animation">
+</picture></a>
+<p align="center">
+  <a href="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-animated.svg">▶ 朝の港 · Morning Harbor</a>
+  &nbsp; | &nbsp;
+  <a href="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-animated.svg">▶ 夜の港 · Harbor Lights</a>
+</p>
 ```
 
 只需要一張圖片時，原本的引用仍然有效：
 
 ```markdown
-![Minato Harbor](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud.svg)
+[![Minato Harbor — Play animation](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud.svg)](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-auto-animated.svg)
 ```
 
 ## 安裝與本機開發
@@ -69,7 +73,7 @@ try { .\.venv\Scripts\python.exe src\generate_hud.py }
 finally { Remove-Item Env:GH_PAT }
 ```
 
-其他平台可在已設定環境變數的虛擬環境執行 `python -m pip install -r src/requirements.txt` 和 `python src/generate_hud.py`。每日更新會產生四張靜態圖、四張 `-animated.svg` 和一張舊網址相容的靜態圖。可直接用瀏覽器開啟，或用 `python -m unittest discover -s tests` 重跑測試。
+其他平台可在已設定環境變數的虛擬環境執行 `python -m pip install -r src/requirements.txt` 和 `python src/generate_hud.py`。每日更新會產生四張靜態圖、四張指定主題動畫、一張自適應動畫及一張舊網址相容的靜態圖。可直接用瀏覽器開啟，或用 `python -m unittest discover -s tests` 重跑測試。
 
 ## 自動更新
 

@@ -2,10 +2,10 @@
 
 [繁體中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<picture>
+<a href="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-auto-animated.svg"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile-hud-dark.svg">
   <img width="100%" src="./profile-hud-light.svg" alt="대만 지룽항과 GitHub 활동 기록">
-</picture>
+</picture></a>
 
 부드러운 스크롤을 위해 기본 이미지는 정적입니다. 애니메이션 보기: [아침](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-animated.svg) · [야간](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-animated.svg)
 

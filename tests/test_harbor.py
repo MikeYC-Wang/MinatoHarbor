@@ -86,12 +86,20 @@ class HarborTests(unittest.TestCase):
             folder = Path(temp)
             generate_hud.generate(stats, datetime(2024, 12, 29, tzinfo=config.ZONE), folder)
             variants = list(folder.glob("*.svg"))
-            self.assertEqual(len(variants), 9)
+            self.assertEqual(len(variants), 10)
             self.assertEqual((folder/"profile-hud.svg").read_bytes(), (folder/"profile-hud-dark.svg").read_bytes())
             baseline = None
             for path in variants:
                 self.assertEqual(b"@keyframes" in path.read_bytes(), path.stem.endswith("-animated"))
-                cells = ElementTree.parse(path).findall(".//*[@data-date]")
+                root = ElementTree.parse(path).getroot()
+                self.assertEqual(root.find(".//*[@id='play']") is not None, not path.stem.endswith("-animated"))
+                if path.name == "profile-hud-auto-animated.svg":
+                    scenes = root.findall(".//{*}svg")
+                    self.assertEqual(len(scenes), 4)
+                    for scene in scenes:
+                        self.assertEqual(len(scene.findall(".//*[@data-date]")), len(counts))
+                    continue
+                cells = root.findall(".//*[@data-date]")
                 positions = {c.attrib["data-date"]: (c.attrib["transform"], c[1].attrib["href"]) for c in cells}
                 self.assertEqual(len(cells), len(counts))
                 self.assertEqual({c.attrib["data-date"]: int(c.attrib["data-count"]) for c in cells},

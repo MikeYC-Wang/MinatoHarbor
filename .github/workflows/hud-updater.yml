@@ -47,7 +47,7 @@ jobs:
         run: |
           git config user.name "MikeYC-Wang"
           git config user.email "asd384639@gmail.com"
-          git add profile-hud.svg profile-hud-{light,dark}{,-mobile}{,-animated}.svg
+          git add profile-hud.svg profile-hud-auto-animated.svg profile-hud-{light,dark}{,-mobile}{,-animated}.svg
           if git diff --staged --quiet; then
             echo "No SVG changes, skipping commit."
           else
