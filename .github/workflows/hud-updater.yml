@@ -15,14 +15,14 @@ concurrency:
 
 jobs:
   update-hud:
-    name: Regenerate profile-hud.svg
+    name: Regenerate Minato Harbor
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          token: ${{ secrets.GH_PAT }}
+          token: ${{ github.token }}
           fetch-depth: 0
 
       - name: Set up Python
@@ -33,20 +33,24 @@ jobs:
       - name: Install dependencies
         run: pip install -r src/requirements.txt
 
-      - name: Generate Hardware HUD SVG
+      - name: Test generator
+        run: python -m unittest discover -s tests
+
+      - name: Generate and validate Minato Harbor SVGs
         env:
           GH_PAT: ${{ secrets.GH_PAT }}
-          HUD_USERNAME: MikeYC-Wang
+          GITHUB_TOKEN: ${{ github.token }}
+          HUD_USERNAME: ${{ vars.HUD_USERNAME || github.repository_owner }}
         run: python src/generate_hud.py
 
       - name: Commit and push changes
         run: |
           git config user.name "MikeYC-Wang"
           git config user.email "asd384639@gmail.com"
-          git add profile-hud.svg
+          git add profile-hud.svg profile-hud-{light,dark}{,-mobile}.svg
           if git diff --staged --quiet; then
-            echo "No changes detected in profile-hud.svg, skipping commit."
+            echo "No SVG changes, skipping commit."
           else
-            git commit -m "chore: refresh hardware hud [skip ci]"
+            git commit -m "chore: refresh Minato Harbor [skip ci]"
             git push origin HEAD:main
           fi

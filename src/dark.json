@@ -1,0 +1,127 @@
+{
+  "name": "Harbor Lights",
+  "background": {
+    "primary": "#102A3A",
+    "secondary": "#0D2332",
+    "tertiary": "#173647",
+    "paperHighlight": "#254454",
+    "paperShadow": "#091C29"
+  },
+  "text": {
+    "primary": "#F3E6CC",
+    "secondary": "#D6C4A0",
+    "muted": "#A9B9BC",
+    "number": "#FFD58A",
+    "accent": "#E6A35B",
+    "inverse": "#102A3A"
+  },
+  "border": {
+    "primary": "#C99C5B",
+    "secondary": "#8F744D",
+    "divider": "#52666E",
+    "subtle": "#2C4857",
+    "outline": "#091D2B"
+  },
+  "ocean": {
+    "deep": "#0D263A",
+    "primary": "#193D50",
+    "secondary": "#245367",
+    "shallow": "#33677A",
+    "highlight": "#578A97",
+    "foam": "#8EB4B9",
+    "reflection": "#F3B764",
+    "shadow": "#0B202F"
+  },
+  "mountain": {
+    "far": "#234656",
+    "middle": "#1B3A4A",
+    "near": "#142F3D",
+    "shadow": "#0C202D",
+    "highlight": "#436574"
+  },
+  "building": {
+    "wallLight": "#53717B",
+    "wallFront": "#365566",
+    "wallSide": "#243F50",
+    "wallShadow": "#162E40",
+    "roofLight": "#3A5F70",
+    "roofFront": "#203E50",
+    "roofSide": "#172F40",
+    "roofDark": "#102635",
+    "woodLight": "#906A49",
+    "wood": "#694B38",
+    "woodDark": "#493529",
+    "brickLight": "#A96649",
+    "brick": "#804932",
+    "brickDark": "#583427",
+    "window": "#152C39",
+    "windowLight": "#FFD58A",
+    "windowFrame": "#A77A48",
+    "outline": "#0A1E2B"
+  },
+  "harbor": {
+    "dockTop": "#76624B",
+    "dockSide": "#554536",
+    "dockShadow": "#342E29",
+    "concrete": "#46606A",
+    "crane": "#C58243",
+    "craneShadow": "#8A5430",
+    "ship": "#284D61",
+    "shipCabin": "#C9B994",
+    "shipRed": "#BA5037",
+    "lighthouseWhite": "#D9CCAE",
+    "lighthouseRed": "#D26043",
+    "lighthouseLight": "#FFE3A4",
+    "rope": "#A18152"
+  },
+  "nature": {
+    "treeLight": "#486957",
+    "tree": "#2D5147",
+    "treeDark": "#1D3C37",
+    "pine": "#173832",
+    "grass": "#48684C",
+    "flower": "#D87550",
+    "seagull": "#E7DCC1"
+  },
+  "accent": {
+    "vermilion": "#D26043",
+    "seal": "#BD4933",
+    "gold": "#D9A65D",
+    "copper": "#B77748",
+    "amber": "#E8B768",
+    "cream": "#F3E6CC",
+    "indigo": "#315D74",
+    "teal": "#6D9E9C"
+  },
+  "chart": {
+    "grid": "#3C5D6C",
+    "axis": "#8A866F",
+    "primary": "#E8B768",
+    "secondary": "#D26043",
+    "fill": "#D9A65D",
+    "point": "#FFE3A4",
+    "track": "#243F50",
+    "label": "#F3E6CC"
+  },
+  "languages": {
+    "Vue": "#78B5A0",
+    "Python": "#76A5CC",
+    "TypeScript": "#96BBCB",
+    "C#": "#BE98BE",
+    "JavaScript": "#E8B768",
+    "HTML": "#DD7252",
+    "CSS": "#A99BC9",
+    "SCSS": "#D690A3",
+    "Java": "#DB9273",
+    "SQL": "#A2B681",
+    "Shell": "#92B19B",
+    "Other": "#B6B3A5"
+  },
+  "contribution": [
+    "#1B2E3B",
+    "#365566",
+    "#58878A",
+    "#D69A50",
+    "#FFD58A"
+  ]
+}

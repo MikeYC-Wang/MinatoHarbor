@@ -1,86 +1,117 @@
-<div align="center">
+# Minato Harbor · 港町建設記録
 
-# ⚡ HardwareHUD
+[繁體中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-### 全端架構師的黑金晶片控制台
+**MY CODING HARBOR** — 把過去一年的 GitHub 活動畫成基隆港。每一天是一塊土地，從石板路、木造町屋到亮著燈的港區辦公樓。四個街區用水道和橋連起來，旁邊的航海羅盤與語言儀表保留實際數字。
 
-一個完全手工繪製 SVG、零第三方繪圖庫的 GitHub Profile 動態數據面板
+沿用 HardwareHUD 的 Python、GraphQL、原生 SVG 與 GitHub Actions。讀者只下載圖片，不需要 JavaScript、額外伺服器、第三方統計圖片或遠端字型。
 
-<img src="profile-hud.svg" width="800" alt="HardwareHUD preview" />
+## 日夜預覽
 
-**Language：** [繁體中文](README.md) ・ [English](README.en.md) ・ [日本語](README.ja.md) ・ [한국어](README.ko.md)
+### Morning Harbor · 朝の港
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-d4af37.svg)](LICENSE)
+<picture>
+  <source media="(max-width: 640px)" srcset="./profile-hud-light-mobile.svg">
+  <img width="100%" src="./profile-hud-light.svg" alt="清晨的基隆港、和紙海圖與活動統計">
+</picture>
 
-</div>
+### Harbor Lights · 夜の港
 
----
+<picture>
+  <source media="(max-width: 640px)" srcset="./profile-hud-dark-mobile.svg">
+  <img width="100%" src="./profile-hud-dark.svg" alt="夜間的基隆港、燈塔、山城燈火與活動統計">
+</picture>
 
-## 專案簡介
+日間有海鷗和晨光，夜間有燈塔光束、窗燈和倒影。碼頭上藏著一隻戴紅圍巾的柴犬。兩個主題與手機版使用同一組資料和地塊座標。舊版 [profile-hud.svg](profile-hud.svg) 與桌面夜間版相同。
 
-**HardwareHUD** 會透過 GitHub GraphQL API v4 撈取你過去一年的 Contribution 日曆與前五大程式語言佔比，
-並純手工用 Python 字串拼接原生 SVG 標籤（`<polygon>`、`<circle>`、`<path>`、`<text>`），
-組裝成一張具備黑暗模式（`#0d1117` / `#050508`）搭配鍍金／琥珀金（`#d4af37`、`#ffb703`）霓虹質感的「精密硬體控制台」，
-每天由 GitHub Actions 自動重新產生，完全不需要手動維護。
+## GitHub Profile 引用
 
-面板由三大核心儀表構成：
+檔案位於 `main` 根目錄。將以下片段貼到個人 Profile README；若是 Fork，請換掉擁有者和儲存庫名稱。`picture` 依頁面媒體條件選圖，未支援時使用日間桌面版。
 
-| 元件 | 說明 |
-| --- | --- |
-| 🧊 水平 3D 晶片矩陣 | 52 週 × 7 天的貢獻日曆，以等角投影 (Isometric Projection) 繪製成一整排會發光的立體方塊，Commit 越多方塊越高、顏色越偏發光琥珀金 |
-| 📡 聲納雷達掃描儀 | 將 Commit / Issue / PR / Repo / Review 五大維度重新包裝成帶十字瞄準線的科幻五角雷達圖 |
-| 💍 同心環形能源條 | 前五大程式語言佔比，改用類似跑車儀表板的多層同心圓弧條呈現 |
-
-## 預覽
-
-<img src="profile-hud.svg" width="800" alt="preview" />
-
-> 上圖為 `profile-hud.svg`，由 GitHub Actions 每日自動更新。第一次執行前該檔案不存在，需先手動觸發一次 workflow。
-
-## 使用方式
-
-1. **Fork 或直接使用本專案**，讓 `main` 分支包含 [`src/generate_hud.py`](src/generate_hud.py) 與 [`.github/workflows/hud-updater.yml`](.github/workflows/hud-updater.yml)。
-2. **建立 Personal Access Token (PAT)**：前往 GitHub → Settings → Developer settings → Personal access tokens，建立一組具備 `read:user` 權限的 Token（Classic 或 Fine-grained 皆可，只需能讀取你自己的 contributions 與 repositories）。
-3. **加入 Repository Secret**：到本專案的 Settings → Secrets and variables → Actions → New repository secret，新增名稱為 `GH_PAT`、值為上一步 Token 的 secret。
-4. **設定使用者名稱**：打開 [`.github/workflows/hud-updater.yml`](.github/workflows/hud-updater.yml)，將 `HUD_USERNAME: MikeYC-Wang` 改成你自己的 GitHub 帳號。
-5. **手動觸發第一次產生**：到 Actions 分頁選擇 `Hardware HUD Updater` → `Run workflow`，跑完後 repo 根目錄會出現 `profile-hud.svg`。之後每天 UTC 16:00（台灣時間 00:00）會自動重新產生並 commit。
-6. **嵌入你的個人 Profile README**：在你的 `<username>/<username>` 個人簡介 repo 中加入：
-
-   ```markdown
-   ![Hardware HUD](https://raw.githubusercontent.com/<你的帳號>/HardwareHUD/main/profile-hud.svg)
-   ```
-
-## 本地測試
-
-```bash
-pip install -r src/requirements.txt
-set GH_PAT=你的PersonalAccessToken   # PowerShell 請用: $env:GH_PAT="..."
-python src/generate_hud.py
+```html
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-mobile.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light.svg" alt="Minato Harbor — Mike Wang's GitHub Activity">
+</picture>
 ```
 
-執行完成後會在目前目錄下產生 `profile-hud.svg`。
+只需要一張圖片時，原本的引用仍然有效：
 
-## 客製化
+```markdown
+![Minato Harbor](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud.svg)
+```
 
-- 顏色、尺寸等常數集中在 [`src/generate_hud.py`](src/generate_hud.py) 檔案最上方（`COLOR_*`、`WIDTH`、`HEIGHT`），可依喜好調整。
-- 自動更新時間可修改 [`hud-updater.yml`](.github/workflows/hud-updater.yml) 中的 `cron` 排程。
+## 安裝與本機開發
 
-## 貢獻
+使用 Python 3.11 以上版本。在專案根目錄執行：
 
-歡迎透過 Issue 或 Pull Request 提出建議與改進！
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r src\requirements.txt
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
 
-## 授權
+測試不需要連網。產生最新資料需要可讀取公開 GitHub GraphQL 資料的 Token。透過環境變數 `GH_PAT` 或 `GITHUB_TOKEN` 注入（前者優先），勿放入程式碼、命令歷史或版本控制。以下為 PowerShell 互動輸入範例：
 
-本專案採用 MIT 授權，詳見 [LICENSE](LICENSE)。
+```powershell
+$env:HUD_USERNAME = "MikeYC-Wang"
+$env:GH_PAT = [System.Net.NetworkCredential]::new("", (Read-Host "GitHub token" -AsSecureString)).Password
+try { .\.venv\Scripts\python.exe src\generate_hud.py }
+finally { Remove-Item Env:GH_PAT }
+```
 
-## 致謝
+其他平台可在已設定環境變數的虛擬環境執行 `python -m pip install -r src/requirements.txt` 和 `python src/generate_hud.py`。五張 SVG 會寫入目前工作目錄。可直接用瀏覽器開啟，或用 `python -m unittest discover -s tests` 重跑測試。
 
-感謝所有協助測試與回饋的夥伴。
+## 自動更新
 
----
+1. 在 Fork 啟用 Actions，確認預設分支為 `main`，並允許工作流程寫入儲存庫。若有分支保護，須依組織規則允許更新。
+2. [Hardware HUD Updater](.github/workflows/hud-updater.yml) 預設查詢儲存庫擁有者。在 Settings → Secrets and variables → Actions → Variables 設定 `HUD_USERNAME` 可覆寫。另請手動改掉下方品牌設定。
+3. 預設使用 Actions 的 `GITHUB_TOKEN`。如受限於 API 權限或配額，可在 Secrets 設定 `GH_PAT`，僅授予讀取公開使用者與公開儲存庫所需權限，不需私人儲存庫或寫入權限。推送由工作流程自己的 `contents: write` 權限處理。
+4. 在 Actions 選擇 **Hardware HUD Updater → Run workflow**。之後每日 UTC 16:00（台北午夜）排程執行，實際啟動時間可能延遲。工作流程測試通過後才會生成並提交圖片。
 
-<div align="center">
+所有版本在替換前先驗證 XML、唯一 ID、內部引用及每張不超過 1,000,000 bytes。API 錯誤、分頁異常或驗證失敗會以非零狀態結束，保留上次成功檔案，不把錯誤顯示為零。
 
-Made with ⚡ and hand-rolled SVG · MODEL: UTCHEN-FSTK-2026
+## 架構與客製化
 
-</div>
+| 模組 | 用途 |
+| --- | --- |
+| [config.py](src/config.py) | 本機帳號、品牌、標題、地點、朱印、時區、圖表基準、建築分級、語言排除規則、功能與動畫開關 |
+| [light.json](src/light.json) · [dark.json](src/dark.json) | 和紙、海面、山景、屋頂、窗戶、圖表、印章與語言名稱固定配色。新增語言可在兩份 `languages` 補色，未知名稱使用 `Other` |
+| [github_client.py](src/github_client.py) → [activity.py](src/activity.py) | GitHub GraphQL v4、儲存庫與語言雙層分頁、日曆檢查、連續天數、星星及語言彙總 |
+| [city.py](src/city.py) · [harbor.py](src/harbor.py) | 等角座標、景深排序、共用建築模板、山城、吊車、船隻、橋梁、燈塔與柴犬 |
+| [printwork.py](src/printwork.py) · [instruments.py](src/instruments.py) | 印刷雙框、青海波、標題、航海日誌、羅盤及同心圓儀表 |
+| [motion.py](src/motion.py) · [generate_hud.py](src/generate_hud.py) | 原生 CSS 動畫、桌面 1400 × 760、直式 640 × 1370、驗證與寫檔 |
+
+修改 `ANIMATED = False` 可輸出不含動畫的 SVG；也可從 `MOTION` 移除 `ships`、`windows`、`chartEntrance` 等單項。預設遵循 `prefers-reduced-motion`，不播放時保留完整畫面。從 `FEATURES` 移除對應名稱可隱藏裝飾、圖表或頁尾欄位，不會自動重排版面。改完設定後需重新產生。
+
+### 一天一地塊
+
+將原始週次依序分成 13、13、13 和剩餘週數，排列為 2 × 2 街區。星期日為 0，首末週不補假日期。每塊保留 `data-date`、`data-count`、`data-level`、`data-week` 和 `data-weekday`。地塊依 `x+y` 由遠到近繪製，日期決定樣式；橋梁、松樹和地標不計入貢獻。
+
+| 每日 Contributions | 建築 |
+| --- | --- |
+| 0 | 石板平台 |
+| 1–3 | 木棧橋或棚屋 |
+| 4–7 | 木造平房 |
+| 8–12 | 商店、漁市或紅磚倉庫 |
+| 13–20 | 日式町屋 |
+| 21–30 | 大倉庫或港務辦公樓 |
+| 31–50 | 工業倉庫 |
+| 51 以上 | 地標塔樓，高度封頂 |
+
+編輯 `BUILDINGS` 的最低次數、牆高及可選模板，保留 0 起始級距。修改造型請編輯 `city.py` 的 `building()`。不同貢獻數可能屬於同一級距，精確值保留在 SVG 地塊內。
+
+### 統計定義與限制
+
+- **總數與羅盤**：取 GitHub `contributionsCollection` 過去一年日曆及原始計數。羅盤的 Repositories 是有 Commit 貢獻的儲存庫數，不等於頁尾的公開庫存量。`AXES` 依序採 3000、100、100、100、50 為基準，半徑為 `min(1, log1p(數值) / log1p(基準))`。只縮放圖形，不是能力評分。
+- **連續貢獻**：依 GitHub 回傳日期計算每日非零的連續天數。以設定時區的今天為準，今天未貢獻可從昨天起算。兩項都只涵蓋回傳的一年，不代表歷史最長紀錄。
+- **Stars / Public Repositories**：加總自己擁有的所有公開儲存庫收到的 Stars，並計算公開儲存庫數，包含 Fork 及封存庫。不是自己按過的星星。
+- **語言**：以公開庫的語言 Bytes 加總，預設排除 Fork、封存庫及 `EXCLUDE_REPOSITORIES` 列出的庫名。可調整 `EXCLUDE_FORKS`、`EXCLUDE_ARCHIVED`、`TOP_LANGUAGES`（1–5）。每環以所有納入語言為分母，取一位小數，不重新分配剩餘比例。沒有語言資料時顯示 N/A。
+- **公開範圍**：不查詢私人儲存庫清單，不輸出庫名或提交訊息。GitHub 日曆總量可能包含個人設定允許顯示的匿名貢獻。請勿使用有不必要私人資料權限的 Token。
+- **顯示差異**：GitHub 圖片快取、瀏覽器動畫支援及系統字型會影響呈現。手機需採用上方 `picture`，僅引用舊圖片不會自動換直式。高樓密集時可能遮住後排；GitHub 圖片模式不保證顯示地塊提示。
+
+## 授權與素材
+
+[MIT](LICENSE)。所有港景、圖示與紋樣均由本專案以 SVG 繪製，無外部圖片或嵌入字型。資料來源為 GitHub；執行依賴 [Requests](https://requests.readthedocs.io/) 和 Windows 的 [tzdata](https://pypi.org/project/tzdata/)。

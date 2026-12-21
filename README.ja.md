@@ -1,83 +1,26 @@
-<div align="center">
+# Minato Harbor · 港町建設記録
 
-# ⚡ HardwareHUD
+[繁體中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-### フルスタックアーキテクトのための黒金チップコンソール
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile-hud-dark.svg">
+  <img width="100%" src="./profile-hud-light.svg" alt="基隆の港町と GitHub の活動記録">
+</picture>
 
-サードパーティのグラフ描画ライブラリを一切使わず、手作業で描いた SVG による GitHub プロフィールダッシュボード
+HardwareHUD は過去 1 年の GitHub の活動を、台湾の基隆港をイメージした海図に描きます。1 日が 1 区画に対応します。羅針盤には軸ごとに正規化した図形と実数を併記。言語の割合は、既定でフォークとアーカイブを除く公開リポジトリのバイト数から計算します。連続記録は過去 1 年分です。
 
-<img src="profile-hud.svg" width="800" alt="HardwareHUD preview" />
+## 生成と設定
 
-**Language：** [繁體中文](README.md) ・ [English](README.en.md) ・ [日本語](README.ja.md) ・ [한국어](README.ko.md)
+Python 3.11 以上で、公開情報を読み取れるトークンを環境変数 `GH_PAT` または `GITHUB_TOKEN` に設定します。対象ユーザーは `HUD_USERNAME` で変更できます。
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-d4af37.svg)](LICENSE)
-
-</div>
-
----
-
-## プロジェクト概要
-
-**HardwareHUD** は GitHub GraphQL API v4 を使って過去1年分のコントリビューションカレンダーと
-使用言語トップ5を取得し、サードパーティのグラフ描画ライブラリを一切使わず、
-Python の文字列だけでネイティブな SVG タグ（`<polygon>`、`<circle>`、`<path>`、`<text>`）を
-組み立て、ダークモード（`#0d1117` / `#050508`）とゴールド／アンバーのネオン
-（`#d4af37`、`#ffb703`）を纏った「精密ハードウェアコンソール」を生成します。
-GitHub Actions が毎日自動で再生成します。
-
-コンソールは3つの主要インストゥルメントで構成されています。
-
-| コンポーネント | 説明 |
-| --- | --- |
-| 🧊 アイソメトリック3Dチップマトリクス | 52週×7日分のコントリビューションを等角投影で立体的なキューブとして描画。コミットが多いほど高く、より輝くアンバー色になります |
-| 📡 ソナー・レーダースキャナー | Commit / Issue / PR / Repo / Review の5軸をクロスヘア付きのSF風レーダーとして再構築 |
-| 💍 同心円エネルギーリング | 使用言語トップ5をスポーツカーのデジタルダッシュボードのような多層円弧ゲージで表示 |
-
-## プレビュー
-
-<img src="profile-hud.svg" width="800" alt="preview" />
-
-> 上の画像は `profile-hud.svg` で、GitHub Actions によって毎日更新されます。初回は
-> ワークフローを手動実行するまで生成されません。
-
-## 使い方
-
-1. **このリポジトリを Fork（またはそのまま使用）**し、`main` ブランチに
-   [`src/generate_hud.py`](src/generate_hud.py) と [`.github/workflows/hud-updater.yml`](.github/workflows/hud-updater.yml) が含まれていることを確認してください。
-2. **Personal Access Token (PAT) を作成**：GitHub → Settings → Developer settings →
-   Personal access tokens で、`read:user` スコープを持つトークンを作成します（自分自身の
-   contributions とリポジトリを読み取れれば十分です）。
-3. **リポジトリシークレットに追加**：Settings → Secrets and variables → Actions →
-   New repository secret から、名前を `GH_PAT` として登録します。
-4. **ユーザー名を設定**：[`.github/workflows/hud-updater.yml`](.github/workflows/hud-updater.yml) 内の
-   `HUD_USERNAME: MikeYC-Wang` を自分の GitHub ユーザー名に書き換えます。
-5. **初回を手動実行**：Actions タブから `Hardware HUD Updater` → `Run workflow` を実行すると、
-   リポジトリ直下に `profile-hud.svg` が生成されます。以降は毎日 UTC 16:00 に自動実行・自動コミットされます。
-6. **プロフィール README に埋め込む**（特別な `<username>/<username>` リポジトリ内）：
-
-   ```markdown
-   ![Hardware HUD](https://raw.githubusercontent.com/<あなたのユーザー名>/HardwareHUD/main/profile-hud.svg)
-   ```
-
-## ローカルテスト
-
-```bash
-pip install -r src/requirements.txt
-export GH_PAT=あなたのPersonalAccessToken   # PowerShell: $env:GH_PAT="..."
+```sh
+python -m pip install -r src/requirements.txt
+python -m unittest discover -s tests
 python src/generate_hud.py
 ```
 
-実行すると、カレントディレクトリに `profile-hud.svg` が出力されます。
+フォーク後は Actions の **Hardware HUD Updater** を有効にし、初回は手動実行してください。毎日 UTC 16:00 に更新されます。対象は所有者または Actions 変数 `HUD_USERNAME` です。書き込みには `contents: write` が必要です。必要に応じて API 読み取り用の `GH_PAT` を Secrets に登録してください。
 
-## カスタマイズ
+[基本設定](src/config.py) · [朝の港](src/light.json) · [夜の港](src/dark.json) · [スマートフォン対応の埋め込み例](README.md#github-profile-引用)
 
-- 色やキャンバスサイズは [`src/generate_hud.py`](src/generate_hud.py) 冒頭の定数（`COLOR_*`、`WIDTH`、`HEIGHT`）で調整できます。
-- 更新スケジュールは [`hud-updater.yml`](.github/workflows/hud-updater.yml) の `cron` 式で変更できます。
-
----
-
-<div align="center">
-
-Made with ⚡ and hand-rolled SVG · MODEL: UTCHEN-FSTK-2026
-
-</div>
+`ANIMATED = False` でアニメーションを停止できます。従来の `profile-hud.svg` は夜の横長版です。オリジナルの SVG イラストを使用しています。[MIT](LICENSE)

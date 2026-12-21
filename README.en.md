@@ -1,81 +1,26 @@
-<div align="center">
+# Minato Harbor · 港町建設記録
 
-# ⚡ HardwareHUD
+[繁體中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-### Black-Gold Chip Console for Full-Stack Architects
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile-hud-dark.svg">
+  <img width="100%" src="./profile-hud-light.svg" alt="Minato Harbor — Keelung, Taiwan">
+</picture>
 
-A hand-drawn, zero-charting-library SVG dashboard for your GitHub profile README
+HardwareHUD turns a year of GitHub activity into a Keelung harbor map. One date occupies one lot. The compass shows raw annual counts with independently normalized axes. Language rings show byte shares across eligible public repositories, excluding forks and archives by default. Both streaks cover the calendar window. Stars and repository totals include all owned public repositories.
 
-<img src="profile-hud.svg" width="800" alt="HardwareHUD preview" />
+## Generate and embed
 
-**Language：** [繁體中文](README.md) ・ [English](README.en.md) ・ [日本語](README.ja.md) ・ [한국어](README.ko.md)
+Use Python 3.11+ and a public-read GitHub token supplied via `GH_PAT` or `GITHUB_TOKEN`. Set `HUD_USERNAME` to override the local account.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-d4af37.svg)](LICENSE)
-
-</div>
-
----
-
-## Overview
-
-**HardwareHUD** fetches your last year of GitHub contribution calendar data and top-5 language
-usage via the GraphQL API v4, then hand-assembles a native SVG string (`<polygon>`, `<circle>`,
-`<path>`, `<text>` — no charting libraries at all) into a dark-mode-friendly
-(`#0d1117` / `#050508`) "precision hardware console" with gold/amber (`#d4af37`, `#ffb703`) neon
-accents. It's regenerated automatically every day by GitHub Actions.
-
-The console has three signature instruments:
-
-| Component | Description |
-| --- | --- |
-| 🧊 Isometric 3D chip matrix | 52 weeks × 7 days of contributions rendered as glowing extruded cubes using isometric projection — the more commits, the taller and more amber the block |
-| 📡 Sonar radar scanner | Commit / Issue / PR / Repo / Review reimagined as a 5-axis sci-fi radar with crosshairs |
-| 💍 Concentric energy rings | Top-5 languages shown as multi-layer arc gauges, similar to a sports car's digital dashboard |
-
-## Preview
-
-<img src="profile-hud.svg" width="800" alt="preview" />
-
-> The image above is `profile-hud.svg`, refreshed daily by GitHub Actions. It won't exist until
-> you trigger the workflow for the first time.
-
-## How to Use
-
-1. **Fork (or use) this repo** so `main` contains [`src/generate_hud.py`](src/generate_hud.py) and [`.github/workflows/hud-updater.yml`](.github/workflows/hud-updater.yml).
-2. **Create a Personal Access Token (PAT)** under GitHub → Settings → Developer settings →
-   Personal access tokens, with `read:user` scope (enough to read your own contributions and
-   repositories).
-3. **Add it as a repository secret**: Settings → Secrets and variables → Actions → New repository
-   secret, name it `GH_PAT`.
-4. **Set your username**: edit `HUD_USERNAME: MikeYC-Wang` in
-   [`.github/workflows/hud-updater.yml`](.github/workflows/hud-updater.yml) to your own GitHub handle.
-5. **Trigger the first run** manually from the Actions tab → `Hardware HUD Updater` →
-   `Run workflow`. Afterwards it runs daily at 16:00 UTC and auto-commits `profile-hud.svg`.
-6. **Embed it in your profile README** (the special `<username>/<username>` repo):
-
-   ```markdown
-   ![Hardware HUD](https://raw.githubusercontent.com/<your-username>/HardwareHUD/main/profile-hud.svg)
-   ```
-
-## Local Testing
-
-```bash
-pip install -r src/requirements.txt
-export GH_PAT=your_personal_access_token   # PowerShell: $env:GH_PAT="..."
+```sh
+python -m pip install -r src/requirements.txt
+python -m unittest discover -s tests
 python src/generate_hud.py
 ```
 
-This writes `profile-hud.svg` to the current directory.
+On a fork, enable **Hardware HUD Updater** and run it manually once. It uses the repository owner or the `HUD_USERNAME` Actions variable, runs daily at 16:00 UTC, and needs `contents: write`. If necessary, supply `GH_PAT` as an Actions secret for API reads only.
 
-## Customization
+Customize [branding, buildings and animation](src/config.py), [morning colors](src/light.json) or [night colors](src/dark.json). Set `ANIMATED = False` for static output. See the [responsive profile snippet](README.md#github-profile-引用) for both themes and mobile layouts. The original `profile-hud.svg` still serves the dark desktop image.
 
-- Colors and canvas size live as constants at the top of [`src/generate_hud.py`](src/generate_hud.py) (`COLOR_*`, `WIDTH`, `HEIGHT`).
-- Change the update schedule via the `cron` expression in [`hud-updater.yml`](.github/workflows/hud-updater.yml).
-
----
-
-<div align="center">
-
-Made with ⚡ and hand-rolled SVG · MODEL: UTCHEN-FSTK-2026
-
-</div>
+[MIT](LICENSE) · Original SVG illustrations, no external image service.
