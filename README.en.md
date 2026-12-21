@@ -2,10 +2,12 @@
 
 [繁體中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
+<div align="center">
 <a href="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-auto-animated.svg"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile-hud-dark.svg">
   <img width="100%" src="./profile-hud-light.svg" alt="Minato Harbor — Keelung, Taiwan">
 </picture></a>
+</div>
 
 The embedded map is static for smoother scrolling. Watch the animation separately: [Morning Harbor](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-animated.svg) · [Harbor Lights](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-animated.svg).
 

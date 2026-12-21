@@ -12,19 +12,23 @@
 
 ### Morning Harbor · 朝の港
 
+<div align="center">
 <a href="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-auto-animated.svg"><picture>
   <source media="(max-width: 640px)" srcset="./profile-hud-light-mobile.svg">
   <img width="100%" src="./profile-hud-light.svg" alt="清晨的基隆港，點擊播放自適應動畫">
 </picture></a>
+</div>
 
 ▶ [日間動畫](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-animated.svg) · [夜間動畫](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-animated.svg)
 
 ### Harbor Lights · 夜の港
 
+<div align="center">
 <a href="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-auto-animated.svg"><picture>
   <source media="(max-width: 640px)" srcset="./profile-hud-dark-mobile.svg">
   <img width="100%" src="./profile-hud-dark.svg" alt="夜間的基隆港，點擊播放自適應動畫">
 </picture></a>
+</div>
 
 ▶ [日間動畫](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-animated.svg) · [夜間動畫](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-animated.svg) · 手機直式：[日間](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-mobile-animated.svg) / [夜間](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-mobile-animated.svg)
 
@@ -35,6 +39,7 @@
 檔案位於 `main` 根目錄。請用以下完整片段替換個人 Profile README 的港口圖片；若是 Fork，請換掉擁有者和儲存庫名稱。GitHub 會把 SVG 當成圖片，必須保留外層 `<a>` 才能點圖播放。`picture` 依頁面媒體條件選圖，未支援時使用日間桌面版。
 
 ```html
+<div align="center">
 <a href="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-auto-animated.svg"><picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-mobile.svg">
   <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-mobile.svg">
@@ -46,6 +51,7 @@
   &nbsp; | &nbsp;
   <a href="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-animated.svg">▶ 夜の港 · Harbor Lights</a>
 </p>
+</div>
 ```
 
 只需要一張圖片時，原本的引用仍然有效：
