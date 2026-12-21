@@ -7,6 +7,8 @@
   <img width="100%" src="./profile-hud-light.svg" alt="Minato Harbor — Keelung, Taiwan">
 </picture>
 
+The embedded map is static for smoother scrolling. Watch the animation separately: [Morning Harbor](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-animated.svg) · [Harbor Lights](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-animated.svg).
+
 HardwareHUD turns a year of GitHub activity into a Keelung harbor map. One date occupies one lot. The compass shows raw annual counts with independently normalized axes. Language rings show byte shares across eligible public repositories, excluding forks and archives by default. Both streaks cover the calendar window. Stars and repository totals include all owned public repositories.
 
 ## Generate and embed

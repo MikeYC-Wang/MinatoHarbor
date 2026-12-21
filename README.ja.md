@@ -7,6 +7,8 @@
   <img width="100%" src="./profile-hud-light.svg" alt="基隆の港町と GitHub の活動記録">
 </picture>
 
+スクロール時の負荷を抑えるため、埋め込み画像は静止画です。アニメーションはこちら：[朝の港](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-animated.svg) · [夜の港](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-animated.svg)
+
 HardwareHUD は過去 1 年の GitHub の活動を、台湾の基隆港をイメージした海図に描きます。1 日が 1 区画に対応します。羅針盤には軸ごとに正規化した図形と実数を併記。言語の割合は、既定でフォークとアーカイブを除く公開リポジトリのバイト数から計算します。連続記録は過去 1 年分です。
 
 ## 生成と設定

@@ -7,6 +7,8 @@
   <img width="100%" src="./profile-hud-light.svg" alt="대만 지룽항과 GitHub 활동 기록">
 </picture>
 
+부드러운 스크롤을 위해 기본 이미지는 정적입니다. 애니메이션 보기: [아침](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-animated.svg) · [야간](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-animated.svg)
+
 HardwareHUD는 지난 1년의 GitHub 활동을 대만 지룽항의 모습으로 그립니다. 하루가 한 필지에 해당합니다. 나침반은 축별로 정규화한 도형과 실제 수치를 함께 표시합니다. 언어 비율은 기본적으로 포크와 보관된 저장소를 제외한 공개 저장소의 바이트 수로 계산합니다. 연속 기여 기록은 지난 1년 기준입니다.
 
 ## 생성 및 설정

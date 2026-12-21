@@ -8,6 +8,13 @@
 
 ## 日夜預覽
 
+為了讓捲動更順暢，README 預設顯示靜態海圖。完整動畫請另行開啟：
+
+| 主題 | 桌面動畫 | 手機動畫 |
+| --- | --- | --- |
+| 朝の港 | [觀看日間版](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-animated.svg) | [日間直式](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-mobile-animated.svg) |
+| 夜の港 | [觀看夜間版](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-animated.svg) | [夜間直式](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-mobile-animated.svg) |
+
 ### Morning Harbor · 朝の港
 
 <picture>
@@ -62,7 +69,7 @@ try { .\.venv\Scripts\python.exe src\generate_hud.py }
 finally { Remove-Item Env:GH_PAT }
 ```
 
-其他平台可在已設定環境變數的虛擬環境執行 `python -m pip install -r src/requirements.txt` 和 `python src/generate_hud.py`。五張 SVG 會寫入目前工作目錄。可直接用瀏覽器開啟，或用 `python -m unittest discover -s tests` 重跑測試。
+其他平台可在已設定環境變數的虛擬環境執行 `python -m pip install -r src/requirements.txt` 和 `python src/generate_hud.py`。每日更新會產生四張靜態圖、四張 `-animated.svg` 和一張舊網址相容的靜態圖。可直接用瀏覽器開啟，或用 `python -m unittest discover -s tests` 重跑測試。
 
 ## 自動更新
 
@@ -84,7 +91,7 @@ finally { Remove-Item Env:GH_PAT }
 | [printwork.py](src/printwork.py) · [instruments.py](src/instruments.py) | 印刷雙框、青海波、標題、航海日誌、羅盤及同心圓儀表 |
 | [motion.py](src/motion.py) · [generate_hud.py](src/generate_hud.py) | 原生 CSS 動畫、桌面 1400 × 760、直式 640 × 1370、驗證與寫檔 |
 
-修改 `ANIMATED = False` 可輸出不含動畫的 SVG；也可從 `MOTION` 移除 `ships`、`windows`、`chartEntrance` 等單項。預設遵循 `prefers-reduced-motion`，不播放時保留完整畫面。從 `FEATURES` 移除對應名稱可隱藏裝飾、圖表或頁尾欄位，不會自動重排版面。改完設定後需重新產生。
+`ANIMATED = False` 會讓 `-animated.svg` 也保持靜態；也可從 `MOTION` 移除 `ships`、`windows`、`chartEntrance` 等單項。動畫版遵循 `prefers-reduced-motion`，不播放時保留完整畫面。從 `FEATURES` 移除對應名稱可隱藏裝飾、圖表或頁尾欄位，不會自動重排版面。改完設定後需重新產生。
 
 ### 一天一地塊
 

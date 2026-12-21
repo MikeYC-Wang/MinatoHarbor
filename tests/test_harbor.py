@@ -77,6 +77,7 @@ class HarborTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing"):
             activity.report(user, date(2024, 1, 1))
 
+    @patch.object(config, "ANIMATED", True)
     def test_leap_year_partial_weeks_and_stable_coordinates(self):
         counts = [0, 1, 4, 8, 13, 21, 31, 10000]*45 + [1]*6
         stats = activity.report(sample(counts), date(2024, 12, 29))
@@ -85,10 +86,11 @@ class HarborTests(unittest.TestCase):
             folder = Path(temp)
             generate_hud.generate(stats, datetime(2024, 12, 29, tzinfo=config.ZONE), folder)
             variants = list(folder.glob("*.svg"))
-            self.assertEqual(len(variants), 5)
+            self.assertEqual(len(variants), 9)
             self.assertEqual((folder/"profile-hud.svg").read_bytes(), (folder/"profile-hud-dark.svg").read_bytes())
             baseline = None
             for path in variants:
+                self.assertEqual(b"@keyframes" in path.read_bytes(), path.stem.endswith("-animated"))
                 cells = ElementTree.parse(path).findall(".//*[@data-date]")
                 positions = {c.attrib["data-date"]: (c.attrib["transform"], c[1].attrib["href"]) for c in cells}
                 self.assertEqual(len(cells), len(counts))
@@ -102,7 +104,7 @@ class HarborTests(unittest.TestCase):
     @patch.object(config, "ANIMATED", False)
     def test_static_and_invalid_output_preserves_previous(self):
         stats = activity.report(sample([0]), date(2023, 12, 30))
-        svg = generate_hud.render(stats, "stamp", "light", False)
+        svg = generate_hud.render(stats, "stamp", "light", False, animated=True)
         self.assertNotIn("@keyframes", svg)
         with TemporaryDirectory() as temp:
             path = Path(temp)/"profile-hud-light.svg"

@@ -20,7 +20,7 @@ from motion import styles
 from printwork import footer, frame, header, text
 
 
-def render(stats: Report, stamp: str, theme: str, mobile: bool) -> str:
+def render(stats: Report, stamp: str, theme: str, mobile: bool, *, animated: bool = False) -> str:
     t = cfg.THEMES[theme]
     night = theme == "dark"
     w, h = (640, 1370) if mobile else (1400, 760)
@@ -34,7 +34,7 @@ def render(stats: Report, stamp: str, theme: str, mobile: bool) -> str:
       font-family="Georgia, Noto Serif TC, Noto Serif JP, Yu Mincho, serif" fill="{t['text']['primary']}">
       <title id="title">{escape(cfg.PROJECT)} — {escape(t['name'])}</title>
       <desc id="desc">{escape(cfg.USERNAME)} · {stats.days[0].date} – {stats.days[-1].date} · {stats.total:,} contributions</desc>
-      {styles(night)}
+      {styles(night) if animated else ""}
       {frame(t, night, w, h)}
       {header(t, stats.total, mobile)}
       <g transform="{harbor}">{city(t, night, stats.days)}</g>
@@ -63,11 +63,12 @@ def generate(stats: Report, now: datetime, directory=Path(".")):
     outputs = {}
     for theme in ("light", "dark"):
         for mobile in (False, True):
-            name = f"profile-hud-{theme}{'-mobile' if mobile else ''}.svg"
-            svg = "\n".join(line.strip() for line in render(stats, stamp, theme, mobile).splitlines()
-                            if line.strip()).encode("utf8")
-            validate(svg)
-            outputs[name] = svg
+            base = f"profile-hud-{theme}{'-mobile' if mobile else ''}"
+            for animated in (False, True):
+                source = render(stats, stamp, theme, mobile, animated=animated)
+                svg = "\n".join(line.strip() for line in source.splitlines() if line.strip()).encode("utf8")
+                validate(svg)
+                outputs[base + ("-animated.svg" if animated else ".svg")] = svg
     outputs["profile-hud.svg"] = outputs["profile-hud-dark.svg"]
     with TemporaryDirectory(dir=directory) as temp:
         for name, data in outputs.items():
