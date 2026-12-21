@@ -1,10 +1,13 @@
-# Minato Harbor · 港町建設記録
+# MinatoHarbor · 港町建設記録
+
+> **Every contribution builds a harbor.**<br>
+> 每一次提交，都讓這座港口更加繁榮。
 
 [繁體中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 **MY CODING HARBOR** — 把過去一年的 GitHub 活動畫成基隆港。每一天是一塊土地，從石板路、木造町屋到亮著燈的港區辦公樓。四個街區用水道和橋連起來，旁邊的航海羅盤與語言儀表保留實際數字。
 
-沿用 HardwareHUD 的 Python、GraphQL、原生 SVG 與 GitHub Actions。讀者只下載圖片，不需要 JavaScript、額外伺服器、第三方統計圖片或遠端字型。
+MinatoHarbor 使用 Python、GraphQL、原生 SVG 與 GitHub Actions。讀者只下載圖片，不需要 JavaScript、額外伺服器、第三方統計圖片或遠端字型。
 
 ## 日夜預覽
 
@@ -13,24 +16,24 @@
 ### Morning Harbor · 朝の港
 
 <div align="center">
-<a href="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-auto-animated.svg"><picture>
+<a href="https://raw.githubusercontent.com/MikeYC-Wang/MinatoHarbor/main/profile-hud-auto-animated.svg"><picture>
   <source media="(max-width: 640px)" srcset="./profile-hud-light-mobile.svg">
   <img width="100%" src="./profile-hud-light.svg" alt="清晨的基隆港，點擊播放自適應動畫">
 </picture></a>
 </div>
 
-▶ [日間動畫](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-animated.svg) · [夜間動畫](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-animated.svg)
+▶ [日間動畫](https://raw.githubusercontent.com/MikeYC-Wang/MinatoHarbor/main/profile-hud-light-animated.svg) · [夜間動畫](https://raw.githubusercontent.com/MikeYC-Wang/MinatoHarbor/main/profile-hud-dark-animated.svg)
 
 ### Harbor Lights · 夜の港
 
 <div align="center">
-<a href="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-auto-animated.svg"><picture>
+<a href="https://raw.githubusercontent.com/MikeYC-Wang/MinatoHarbor/main/profile-hud-auto-animated.svg"><picture>
   <source media="(max-width: 640px)" srcset="./profile-hud-dark-mobile.svg">
   <img width="100%" src="./profile-hud-dark.svg" alt="夜間的基隆港，點擊播放自適應動畫">
 </picture></a>
 </div>
 
-▶ [日間動畫](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-animated.svg) · [夜間動畫](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-animated.svg) · 手機直式：[日間](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-mobile-animated.svg) / [夜間](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-mobile-animated.svg)
+▶ [日間動畫](https://raw.githubusercontent.com/MikeYC-Wang/MinatoHarbor/main/profile-hud-light-animated.svg) · [夜間動畫](https://raw.githubusercontent.com/MikeYC-Wang/MinatoHarbor/main/profile-hud-dark-animated.svg) · 手機直式：[日間](https://raw.githubusercontent.com/MikeYC-Wang/MinatoHarbor/main/profile-hud-light-mobile-animated.svg) / [夜間](https://raw.githubusercontent.com/MikeYC-Wang/MinatoHarbor/main/profile-hud-dark-mobile-animated.svg)
 
 日間有海鷗和晨光，夜間有燈塔光束、窗燈和倒影。碼頭上藏著一隻戴紅圍巾的柴犬。兩個主題與手機版使用同一組資料和地塊座標。舊版 [profile-hud.svg](profile-hud.svg) 與桌面夜間版相同。
 
@@ -40,16 +43,16 @@
 
 ```html
 <div align="center">
-<a href="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-auto-animated.svg"><picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-mobile.svg">
-  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-mobile.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark.svg">
-  <img width="100%" src="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light.svg" alt="Minato Harbor — Play animation">
+<a href="https://raw.githubusercontent.com/MikeYC-Wang/MinatoHarbor/main/profile-hud-auto-animated.svg"><picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MikeYC-Wang/MinatoHarbor/main/profile-hud-dark-mobile.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MikeYC-Wang/MinatoHarbor/main/profile-hud-light-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MikeYC-Wang/MinatoHarbor/main/profile-hud-dark.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/MikeYC-Wang/MinatoHarbor/main/profile-hud-light.svg" alt="Minato Harbor — Play animation">
 </picture></a>
 <p align="center">
-  <a href="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-light-animated.svg">▶ 朝の港 · Morning Harbor</a>
+  <a href="https://raw.githubusercontent.com/MikeYC-Wang/MinatoHarbor/main/profile-hud-light-animated.svg">▶ 朝の港 · Morning Harbor</a>
   &nbsp; | &nbsp;
-  <a href="https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-dark-animated.svg">▶ 夜の港 · Harbor Lights</a>
+  <a href="https://raw.githubusercontent.com/MikeYC-Wang/MinatoHarbor/main/profile-hud-dark-animated.svg">▶ 夜の港 · Harbor Lights</a>
 </p>
 </div>
 ```
@@ -57,7 +60,7 @@
 只需要一張圖片時，原本的引用仍然有效：
 
 ```markdown
-[![Minato Harbor — Play animation](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud.svg)](https://raw.githubusercontent.com/MikeYC-Wang/HardwareHUD/main/profile-hud-auto-animated.svg)
+[![Minato Harbor — Play animation](https://raw.githubusercontent.com/MikeYC-Wang/MinatoHarbor/main/profile-hud.svg)](https://raw.githubusercontent.com/MikeYC-Wang/MinatoHarbor/main/profile-hud-auto-animated.svg)
 ```
 
 ## 安裝與本機開發
@@ -84,9 +87,9 @@ finally { Remove-Item Env:GH_PAT }
 ## 自動更新
 
 1. 在 Fork 啟用 Actions，確認預設分支為 `main`，並允許工作流程寫入儲存庫。若有分支保護，須依組織規則允許更新。
-2. [Hardware HUD Updater](.github/workflows/hud-updater.yml) 預設查詢儲存庫擁有者。在 Settings → Secrets and variables → Actions → Variables 設定 `HUD_USERNAME` 可覆寫。另請手動改掉下方品牌設定。
+2. [MinatoHarbor Updater](.github/workflows/hud-updater.yml) 預設查詢儲存庫擁有者。在 Settings → Secrets and variables → Actions → Variables 設定 `HUD_USERNAME` 可覆寫。另請手動改掉下方品牌設定。
 3. 預設使用 Actions 的 `GITHUB_TOKEN`。如受限於 API 權限或配額，可在 Secrets 設定 `GH_PAT`，僅授予讀取公開使用者與公開儲存庫所需權限，不需私人儲存庫或寫入權限。推送由工作流程自己的 `contents: write` 權限處理。
-4. 在 Actions 選擇 **Hardware HUD Updater → Run workflow**。之後每日 UTC 16:00（台北午夜）排程執行，實際啟動時間可能延遲。工作流程測試通過後才會生成並提交圖片。
+4. 在 Actions 選擇 **MinatoHarbor Updater → Run workflow**。之後每日 UTC 16:00（台北午夜）排程執行，實際啟動時間可能延遲。工作流程測試通過後才會生成並提交圖片。
 
 所有版本在替換前先驗證 XML、唯一 ID、內部引用及每張不超過 1,000,000 bytes。API 錯誤、分頁異常或驗證失敗會以非零狀態結束，保留上次成功檔案，不把錯誤顯示為零。
 

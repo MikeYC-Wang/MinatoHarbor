@@ -1,4 +1,4 @@
-name: Hardware HUD Updater
+name: MinatoHarbor Updater
 
 # Runs daily at 16:00 UTC == 00:00 Asia/Taipei (UTC+8)
 on:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: hardware-hud-updater
+  group: minato-harbor-updater
   cancel-in-progress: true
 
 jobs:

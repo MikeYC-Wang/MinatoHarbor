@@ -61,7 +61,7 @@ def fetch_github_data(username: str, token: str) -> dict:
     if not token:
         raise RuntimeError("Missing GitHub token. Set GH_PAT or GITHUB_TOKEN.")
     with requests.Session() as session:
-        session.headers.update({"Authorization": f"Bearer {token}", "User-Agent": "HardwareHUD-Generator"})
+        session.headers.update({"Authorization": f"Bearer {token}", "User-Agent": "MinatoHarbor-Generator"})
         cursor = None
         user = {}
         repos = []
